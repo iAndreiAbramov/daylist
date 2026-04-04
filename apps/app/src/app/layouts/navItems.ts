@@ -1,4 +1,4 @@
-import { AppRoute } from '@/lib/AppRoute';
+import { AppRoute } from '@/shared/routing/AppRoute';
 import { CheckSquare, FileText, User, Wallet } from 'lucide-react';
 
 export const navItems = [

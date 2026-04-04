@@ -1,10 +1,10 @@
-import { AppRoute } from '@/lib/AppRoute';
-import { FinancePage } from '@/pages/FinancePage';
-import { NotesPage } from '@/pages/NotesPage';
-import { ProfilePage } from '@/pages/ProfilePage';
-import { TasksPage } from '@/pages/TasksPage';
-import { AppLayout } from '@/pages/_layout';
+import { FinancePage } from '@/pages/finance';
+import { NotesPage } from '@/pages/notes';
+import { ProfilePage } from '@/pages/profile';
+import { TasksPage } from '@/pages/tasks';
+import { AppRoute } from '@/shared/routing/AppRoute';
 import { Navigate, createBrowserRouter } from 'react-router-dom';
+import { AppLayout } from './layouts/AppLayout';
 
 export const router = createBrowserRouter([
   {

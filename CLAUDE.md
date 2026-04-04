@@ -73,6 +73,11 @@ pnpm lint          # ESLint with auto-fix
 - Vite + React SPA, доступно как PWA
 - Tailwind CSS v4 via `@tailwindcss/vite` (installed)
 - Planned: shadcn/ui, Radix UI, Storybook, IndexedDB for offline storage
+- Architecture: Feature-Sliced Design (see `specs/app-requirements.md`)
+- Layers: `app/` → `pages/` → `widgets/` → `features/` → `entities/` → `shared/` (import only downward)
+- `features/` and `entities/` layers are created on demand, not upfront
+- Each slice has a public API via `index.ts`; imports go through it (except `shared/`)
+- Slice names in `kebab-case`, file names match exported entity
 
 ### Backend (`apps/api`)
 

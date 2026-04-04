@@ -1,12 +1,12 @@
+import { AppRoute } from '@/shared/routing/AppRoute';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { AppRoute } from '../../../lib/AppRoute';
-import { TabBar } from './TabBar';
+import { Sidebar } from './Sidebar';
 
 const meta = {
-  title: 'Layout/TabBar',
-  component: TabBar,
-} satisfies Meta<typeof TabBar>;
+  title: 'Layout/Sidebar',
+  component: Sidebar,
+} satisfies Meta<typeof Sidebar>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 const router = (path: string): Story['decorators'] => [
   (Story) => (
     <MemoryRouter initialEntries={[path]}>
-      <div className="relative h-screen w-[375px]">
+      <div className="flex h-screen">
         <Story />
       </div>
     </MemoryRouter>
