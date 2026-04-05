@@ -40,8 +40,14 @@ src/app/
     ├── AppLayout.tsx
     ├── navItems.ts
     └── components/
-        ├── Sidebar.tsx
-        └── TabBar.tsx
+        ├── Sidebar/
+        │   ├── index.ts
+        │   ├── Sidebar.tsx
+        │   └── Sidebar.stories.tsx
+        └── TabBar/
+            ├── index.ts
+            ├── TabBar.tsx
+            └── TabBar.stories.tsx
 ```
 
 ### Слой `pages/`
@@ -134,6 +140,28 @@ import { TasksPage } from '@/pages/tasks/TasksPage';
 - **Файлы** именуются по экспортируемой сущности: `TaskList.tsx`, `useTaskFilter.ts`, `formatCurrency.ts`.
 - **1 сущность = 1 файл**: каждый компонент, хук или утилита живёт в отдельном файле.
 
+### Структура директории компонента
+
+Каждый компонент живёт в отдельной директории и экспортируется через `index.ts`. Все файлы, относящиеся к компоненту, располагаются рядом в той же директории:
+
+```
+components/
+├── Sidebar/
+│   ├── index.ts              # реэкспорт: export { Sidebar } from './Sidebar'
+│   ├── Sidebar.tsx
+│   ├── Sidebar.stories.tsx   # stories (при наличии)
+│   ├── Sidebar.module.css    # стили (при необходимости)
+│   └── utils/                # утилиты, специфичные для компонента
+│       ├── formatLabel.ts
+│       └── formatLabel.test.ts
+└── TabBar/
+    ├── index.ts
+    ├── TabBar.tsx
+    └── TabBar.stories.tsx
+```
+
+Правило распространяется на все компоненты проекта, включая `shared/components/ui/`.
+
 ### Экспорты и объявление компонентов
 
 - **Только именованные экспорты** — `export default` не используется нигде в проекте.
@@ -143,6 +171,7 @@ import { TasksPage } from '@/pages/tasks/TasksPage';
     return <div />;
   };
   ```
+- **Исключение**: компоненты, которым нужен `forwardRef` (например, UI-примитивы из shadcn/ui), используют `React.forwardRef` + `displayName`. Это допустимо, когда ref-проброс необходим для корректной работы.
 
 ### Правило перемещения
 
@@ -158,11 +187,11 @@ import { TasksPage } from '@/pages/tasks/TasksPage';
       Login: () => '/auth/login',
     } as const;
     ```
-  - **API-эндпоинты** — `src/shared/routing/ApiRoute.ts`:
+  - **API-эндпоинты** — `src/shared/routing/ApiRoute.ts` (префикс `/api` вынесен в `baseURL` axios-клиента):
     ```ts
     export const ApiRoute = {
-      Login: () => '/api/auth/login',
-      Tasks: () => '/api/tasks',
+      Login: () => '/auth/login',
+      Tasks: () => '/tasks',
     } as const;
     ```
 - Везде в коде используется `AppRoute.RouteName()` / `ApiRoute.RouteName()` вместо строковых литералов.

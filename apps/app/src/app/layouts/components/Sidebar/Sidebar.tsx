@@ -1,17 +1,18 @@
+import type { AuthStatus } from '@/entities/auth';
 import clsx from 'clsx';
 import { LogIn, LogOut } from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { navItems } from '../navItems';
+import { navItems } from '../../navItems';
 
 interface SidebarProps {
-  isAuthenticated: boolean | null;
+  authStatus: AuthStatus;
   onLogin: () => void;
   onLogout: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
-  isAuthenticated,
+  authStatus,
   onLogin,
   onLogout,
 }) => {
@@ -19,7 +20,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside
       className={clsx(
         'hidden shrink-0 flex-col md:flex',
-        'w-56 border-r',
+        'w-42 border-r',
         'border-border bg-sidebar',
       )}
     >
@@ -58,33 +59,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ))}
       </nav>
 
-      {isAuthenticated !== null && (
-        <div className="border-border border-t p-2">
-          <button
-            type="button"
-            onClick={isAuthenticated ? onLogout : onLogin}
-            className={clsx(
-              'flex w-full items-center gap-3',
-              'rounded-md px-3 py-2',
-              'text-sm',
-              'transition-colors',
-              'text-muted-foreground hover:bg-accent/60 hover:text-sidebar-foreground',
-            )}
-          >
-            {isAuthenticated ? (
-              <>
-                <LogOut size={16} />
-                Выход
-              </>
-            ) : (
-              <>
-                <LogIn size={16} />
-                Вход
-              </>
-            )}
-          </button>
-        </div>
-      )}
+      <div className="border-border border-t p-2">
+        <button
+          type="button"
+          onClick={authStatus === 'loggedIn' ? onLogout : onLogin}
+          className={clsx(
+            'flex w-full items-center gap-3',
+            'rounded-md px-3 py-2',
+            'text-muted-foreground hover:bg-accent/60 hover:text-sidebar-foreground',
+            'text-sm',
+            'transition-colors',
+          )}
+        >
+          {authStatus === 'loggedIn' ? (
+            <>
+              <LogOut size={16} />
+              Выход
+            </>
+          ) : (
+            <>
+              <LogIn size={16} />
+              Вход
+            </>
+          )}
+        </button>
+      </div>
     </aside>
   );
 };
