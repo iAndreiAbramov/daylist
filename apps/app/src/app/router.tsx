@@ -1,6 +1,5 @@
 import { FinancePage } from '@/pages/finance';
 import { NotesPage } from '@/pages/notes';
-import { ProfilePage } from '@/pages/profile';
 import { TasksPage } from '@/pages/tasks';
 import { AppRoute } from '@/shared/routing/AppRoute';
 import { Navigate, createBrowserRouter } from 'react-router-dom';
@@ -14,7 +13,6 @@ export const router = createBrowserRouter([
       { path: AppRoute.Tasks(), element: <TasksPage /> },
       { path: AppRoute.Notes(), element: <NotesPage /> },
       { path: AppRoute.Finance(), element: <FinancePage /> },
-      { path: AppRoute.Profile(), element: <ProfilePage /> },
     ],
   },
 ]);

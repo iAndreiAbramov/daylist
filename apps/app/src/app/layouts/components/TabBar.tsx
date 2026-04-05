@@ -1,11 +1,20 @@
 import clsx from 'clsx';
+import { LogIn, LogOut } from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { navItems, profileNavItem } from '../navItems';
+import { navItems } from '../navItems';
 
-const allItems = [...navItems, profileNavItem];
+interface TabBarProps {
+  isAuthenticated: boolean | null;
+  onLogin: () => void;
+  onLogout: () => void;
+}
 
-export const TabBar: React.FC = () => {
+export const TabBar: React.FC<TabBarProps> = ({
+  isAuthenticated,
+  onLogin,
+  onLogout,
+}) => {
   return (
     <nav
       className={clsx(
@@ -15,7 +24,7 @@ export const TabBar: React.FC = () => {
         'border-border bg-sidebar',
       )}
     >
-      {allItems.map(({ to, label, icon: Icon }) => (
+      {navItems.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
@@ -33,6 +42,32 @@ export const TabBar: React.FC = () => {
           {label}
         </NavLink>
       ))}
+
+      {isAuthenticated !== null && (
+        <button
+          type="button"
+          onClick={isAuthenticated ? onLogout : onLogin}
+          className={clsx(
+            'flex flex-1 flex-col items-center justify-center gap-1',
+            'py-3',
+            'text-xs',
+            'transition-colors',
+            'text-muted-foreground',
+          )}
+        >
+          {isAuthenticated ? (
+            <>
+              <LogOut size={20} />
+              Выход
+            </>
+          ) : (
+            <>
+              <LogIn size={20} />
+              Вход
+            </>
+          )}
+        </button>
+      )}
     </nav>
   );
 };
