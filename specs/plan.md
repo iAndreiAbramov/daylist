@@ -121,14 +121,14 @@
 
 **Задачи:**
 
-1. Установить: `axios` или `ky` для HTTP-клиента; `zustand` для глобального стора
+1. Установить: `axios` для HTTP-клиента; `zustand` для глобального стора
 2. Создать `authStore` (Zustand): `user`, `accessToken`, `isAuthenticated`, `login`, `logout`, `setUser`
 3. Реализовать страницы `/auth/login` и `/auth/register` с формами (shadcn `Form`, `react-hook-form`, `zod`)
 4. Создать `apiClient` — экземпляр axios с базовым URL; интерцептор запроса добавляет
    `Authorization: Bearer <accessToken>`; интерцептор ответа при 401 автоматически вызывает `POST /api/auth/refresh` и
    повторяет исходный запрос с новым access_token
 5. Создать хук `useCurrentUser` — при монтировании проверяет токен через `GET /api/auth/me`
-6. Реализовать страницу `/profile`: email пользователя, кнопка выхода
+6. Реализовать логику входа / выхода
 
 ---
 
