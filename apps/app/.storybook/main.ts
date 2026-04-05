@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
-import path from 'node:path';
+import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { InlineConfig } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -10,7 +11,7 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
-  viteFinal: (config) => {
+  viteFinal: (config: InlineConfig) => {
     config.resolve ??= {};
     config.resolve.alias = {
       ...config.resolve.alias,
