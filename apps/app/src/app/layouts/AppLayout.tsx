@@ -1,19 +1,21 @@
+import { useAuthStore } from '@/entities/auth';
+import { AuthModal } from '@/features/auth-modal';
 import clsx from 'clsx';
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { TabBar } from './components/TabBar';
 
 export const AppLayout: React.FC = () => {
-  // TODO: replace with real auth state from Zustand store (Этап 6)
-  const isAuthenticated: boolean | null = null;
+  const { authStatus, logout } = useAuthStore();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const handleLogin = () => {
-    // TODO: navigate to /auth/login
+    setAuthModalOpen(true);
   };
 
   const handleLogout = () => {
-    // TODO: call auth store logout
+    void logout();
   };
 
   return (
@@ -22,7 +24,7 @@ export const AppLayout: React.FC = () => {
         className={clsx('flex', 'max-w-content mx-auto h-svh', 'bg-background')}
       >
         <Sidebar
-          isAuthenticated={isAuthenticated}
+          authStatus={authStatus}
           onLogin={handleLogin}
           onLogout={handleLogout}
         />
@@ -33,10 +35,11 @@ export const AppLayout: React.FC = () => {
         </main>
       </div>
       <TabBar
-        isAuthenticated={isAuthenticated}
+        authStatus={authStatus}
         onLogin={handleLogin}
         onLogout={handleLogout}
       />
+      <AuthModal open={authModalOpen} onOpenChange={setAuthModalOpen} />
     </>
   );
 };
