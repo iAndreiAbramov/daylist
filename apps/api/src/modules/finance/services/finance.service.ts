@@ -1,6 +1,7 @@
 import { AppConsoleLogger } from '@modules/logger/app-console-logger';
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -58,6 +59,11 @@ export class FinanceService {
     userId: string,
     dto: CreateFinanceEntryReqDto,
   ): Promise<IFinanceEntry> {
+    const existing = await this.financeEntryRepo.findOneBy({
+      id: dto.id,
+      userId,
+    });
+    if (existing) throw new ConflictException();
     const category = await this.categoryRepo.findOneBy({
       id: dto.categoryId,
       userId,

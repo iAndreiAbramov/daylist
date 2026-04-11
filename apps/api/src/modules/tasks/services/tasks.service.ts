@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -32,6 +33,8 @@ export class TasksService {
   }
 
   async create(userId: string, dto: CreateTaskReqDto): Promise<ITask> {
+    const existing = await this.taskRepo.findOneBy({ id: dto.id, userId });
+    if (existing) throw new ConflictException();
     const category = await this.categoryRepo.findOneBy({
       id: dto.categoryId,
       userId,

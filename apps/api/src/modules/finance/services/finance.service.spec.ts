@@ -1,5 +1,9 @@
 import { AppConsoleLogger } from '@modules/logger/app-console-logger';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { And, LessThanOrEqual, MoreThanOrEqual, Repository } from 'typeorm';
@@ -176,12 +180,14 @@ describe('FinanceService', () => {
       financeEntryRepo.save.mockResolvedValue(entry);
 
       const result = await service.create('user-id', {
+        id: 'entry-id',
         categoryId: 'cat-id',
         amount: 100,
         type: FinanceEntryTypeEnum.Expense,
       });
 
       expect(financeEntryRepo.create).toHaveBeenCalledWith({
+        id: 'entry-id',
         categoryId: 'cat-id',
         amount: 100,
         type: FinanceEntryTypeEnum.Expense,
@@ -195,6 +201,7 @@ describe('FinanceService', () => {
 
       await expect(
         service.create('user-id', {
+          id: 'entry-id',
           categoryId: 'cat-id',
           amount: 100,
           type: FinanceEntryTypeEnum.Expense,
@@ -209,11 +216,25 @@ describe('FinanceService', () => {
 
       await expect(
         service.create('user-id', {
+          id: 'entry-id',
           categoryId: 'cat-id',
           amount: 100,
           type: FinanceEntryTypeEnum.Expense,
         }),
       ).rejects.toThrow(BadRequestException);
+    });
+
+    it('throws ConflictException when id already exists', async () => {
+      financeEntryRepo.findOneBy.mockResolvedValue(makeEntry());
+
+      await expect(
+        service.create('user-id', {
+          id: 'entry-id',
+          categoryId: 'cat-id',
+          amount: 100,
+          type: FinanceEntryTypeEnum.Expense,
+        }),
+      ).rejects.toThrow(ConflictException);
     });
   });
 

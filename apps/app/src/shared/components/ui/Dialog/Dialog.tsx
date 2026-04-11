@@ -38,8 +38,8 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         'fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
-        'grid w-full max-w-lg gap-4',
-        'border p-6 shadow-lg sm:rounded-lg',
+        'grid w-full max-w-[calc(100%-20px)] gap-4 sm:max-w-lg',
+        'rounded-lg border p-6 shadow-lg',
         'bg-background',
         'duration-200',
         'data-[state=open]:animate-in data-[state=closed]:animate-out',
@@ -77,7 +77,7 @@ const DialogHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      'flex flex-col space-y-1.5 text-center sm:text-left',
+      'flex flex-col space-y-1.5 pr-8 text-center sm:text-left',
       className,
     )}
     {...props}
@@ -91,7 +91,7 @@ const DialogFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 }) => (
   <div
     className={cn(
-      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2',
+      'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-0 sm:space-x-2',
       className,
     )}
     {...props}
@@ -106,7 +106,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      'text-lg leading-none font-semibold tracking-tight',
+      'text-lg leading-snug font-semibold tracking-tight',
       className,
     )}
     {...props}

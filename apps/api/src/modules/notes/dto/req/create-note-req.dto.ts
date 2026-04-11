@@ -8,6 +8,9 @@ import {
 
 export class CreateNoteReqDto {
   @IsUUID()
+  id!: string;
+
+  @IsUUID()
   categoryId!: string;
 
   @IsString()

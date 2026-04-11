@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -35,6 +36,8 @@ export class NotesService {
   }
 
   async create(userId: string, dto: CreateNoteReqDto): Promise<INote> {
+    const existing = await this.noteRepo.findOneBy({ id: dto.id, userId });
+    if (existing) throw new ConflictException();
     const category = await this.categoryRepo.findOneBy({
       id: dto.categoryId,
       userId,

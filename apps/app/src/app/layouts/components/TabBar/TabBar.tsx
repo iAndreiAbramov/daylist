@@ -1,21 +1,11 @@
-import type { AuthStatus } from '@/entities/auth';
+import { AppRoute } from '@/shared/routing/AppRoute';
 import clsx from 'clsx';
-import { LogIn, LogOut } from 'lucide-react';
+import { UserRound } from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { navItems } from '../../navItems';
 
-interface TabBarProps {
-  authStatus: AuthStatus;
-  onLogin: () => void;
-  onLogout: () => void;
-}
-
-export const TabBar: React.FC<TabBarProps> = ({
-  authStatus,
-  onLogin,
-  onLogout,
-}) => {
+export const TabBar: React.FC = () => {
   return (
     <nav
       className={clsx(
@@ -44,29 +34,21 @@ export const TabBar: React.FC<TabBarProps> = ({
         </NavLink>
       ))}
 
-      <button
-        type="button"
-        onClick={authStatus === 'loggedIn' ? onLogout : onLogin}
-        className={clsx(
-          'flex flex-1 flex-col items-center justify-center gap-1',
-          'py-3',
-          'text-muted-foreground',
-          'text-xs',
-          'transition-colors',
-        )}
+      <NavLink
+        to={AppRoute.Account()}
+        className={({ isActive }) =>
+          clsx(
+            'flex flex-1 flex-col items-center justify-center gap-1',
+            'py-3',
+            'text-xs',
+            'transition-colors',
+            isActive ? 'text-foreground' : 'text-muted-foreground',
+          )
+        }
       >
-        {authStatus === 'loggedIn' ? (
-          <>
-            <LogOut size={20} />
-            Выход
-          </>
-        ) : (
-          <>
-            <LogIn size={20} />
-            Вход
-          </>
-        )}
-      </button>
+        <UserRound size={20} />
+        Аккаунт
+      </NavLink>
     </nav>
   );
 };

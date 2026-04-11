@@ -1,4 +1,8 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
@@ -129,11 +133,13 @@ describe('TasksService', () => {
       taskRepo.save.mockResolvedValue(task);
 
       const result = await service.create('user-id', {
+        id: 'task-id',
         categoryId: 'cat-id',
         title: 'Test task',
       });
 
       expect(taskRepo.create).toHaveBeenCalledWith({
+        id: 'task-id',
         categoryId: 'cat-id',
         title: 'Test task',
         userId: 'user-id',
@@ -144,11 +150,14 @@ describe('TasksService', () => {
     it('creates successfully with valid parentId', async () => {
       const task = makeTask({ parentId: 'parent-id' });
       categoryRepo.findOneBy.mockResolvedValue(makeCategory());
-      taskRepo.findOneBy.mockResolvedValue(makeTask({ id: 'parent-id' }));
+      taskRepo.findOneBy
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(makeTask({ id: 'parent-id' }));
       taskRepo.create.mockReturnValue(task);
       taskRepo.save.mockResolvedValue(task);
 
       const result = await service.create('user-id', {
+        id: 'task-id',
         categoryId: 'cat-id',
         title: 'Test task',
         parentId: 'parent-id',
@@ -165,7 +174,11 @@ describe('TasksService', () => {
       categoryRepo.findOneBy.mockResolvedValue(null);
 
       await expect(
-        service.create('user-id', { categoryId: 'cat-id', title: 'Test' }),
+        service.create('user-id', {
+          id: 'task-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
       ).rejects.toThrow(BadRequestException);
     });
 
@@ -175,7 +188,11 @@ describe('TasksService', () => {
       );
 
       await expect(
-        service.create('user-id', { categoryId: 'cat-id', title: 'Test' }),
+        service.create('user-id', {
+          id: 'task-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
       ).rejects.toThrow(BadRequestException);
     });
 
@@ -185,11 +202,24 @@ describe('TasksService', () => {
 
       await expect(
         service.create('user-id', {
+          id: 'task-id',
           categoryId: 'cat-id',
           title: 'Test',
           parentId: 'parent-id',
         }),
       ).rejects.toThrow(BadRequestException);
+    });
+
+    it('throws ConflictException when id already exists', async () => {
+      taskRepo.findOneBy.mockResolvedValue(makeTask());
+
+      await expect(
+        service.create('user-id', {
+          id: 'task-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
+      ).rejects.toThrow(ConflictException);
     });
   });
 

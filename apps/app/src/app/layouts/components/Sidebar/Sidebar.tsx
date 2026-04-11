@@ -1,21 +1,11 @@
-import type { AuthStatus } from '@/entities/auth';
+import { AppRoute } from '@/shared/routing/AppRoute';
 import clsx from 'clsx';
-import { LogIn, LogOut } from 'lucide-react';
+import { UserRound } from 'lucide-react';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { navItems } from '../../navItems';
 
-interface SidebarProps {
-  authStatus: AuthStatus;
-  onLogin: () => void;
-  onLogout: () => void;
-}
-
-export const Sidebar: React.FC<SidebarProps> = ({
-  authStatus,
-  onLogin,
-  onLogout,
-}) => {
+export const Sidebar: React.FC = () => {
   return (
     <aside
       className={clsx(
@@ -60,29 +50,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       <div className="border-border border-t p-2">
-        <button
-          type="button"
-          onClick={authStatus === 'loggedIn' ? onLogout : onLogin}
-          className={clsx(
-            'flex w-full items-center gap-3',
-            'rounded-md px-3 py-2',
-            'text-muted-foreground hover:bg-accent/60 hover:text-sidebar-foreground',
-            'text-sm',
-            'transition-colors',
-          )}
+        <NavLink
+          to={AppRoute.Account()}
+          className={({ isActive }) =>
+            clsx(
+              'flex w-full items-center gap-3',
+              'rounded-md px-3 py-2',
+              'text-sm',
+              'transition-colors',
+              isActive
+                ? 'bg-accent text-accent-foreground'
+                : 'text-muted-foreground hover:bg-accent/60 hover:text-sidebar-foreground',
+            )
+          }
         >
-          {authStatus === 'loggedIn' ? (
-            <>
-              <LogOut size={16} />
-              Выход
-            </>
-          ) : (
-            <>
-              <LogIn size={16} />
-              Вход
-            </>
-          )}
-        </button>
+          <UserRound size={16} />
+          Аккаунт
+        </NavLink>
       </div>
     </aside>
   );

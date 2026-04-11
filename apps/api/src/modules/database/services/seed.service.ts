@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { randomUUID } from 'node:crypto';
 import { Repository } from 'typeorm';
 import { CategoryTypeEnum, FinanceEntryTypeEnum } from '@daylist/common/enums';
 import { type SeedConfig, seedConfig } from '@lib/config/seed.config';
@@ -155,6 +156,7 @@ export class SeedService implements OnModuleInit {
     const categories = await this.categoryRepository.save(
       MOCK_DATA.categories.map((c, i) =>
         this.categoryRepository.create({
+          id: randomUUID(),
           userId: user.id,
           name: c.name,
           type: c.type,
@@ -185,6 +187,7 @@ export class SeedService implements OnModuleInit {
       for (const [i, mock] of mocks.entries()) {
         const parent = await this.taskRepository.save(
           this.taskRepository.create({
+            id: randomUUID(),
             userId,
             categoryId: category.id,
             title: mock.title,
@@ -197,6 +200,7 @@ export class SeedService implements OnModuleInit {
           await this.taskRepository.save(
             mock.subtasks.map((title, j) =>
               this.taskRepository.create({
+                id: randomUUID(),
                 userId,
                 categoryId: category.id,
                 parentId: parent.id,
@@ -223,6 +227,7 @@ export class SeedService implements OnModuleInit {
     await this.noteRepository.save(
       MOCK_DATA.notes.map((n) =>
         this.noteRepository.create({
+          id: randomUUID(),
           userId,
           categoryId: noteCategory.id,
           title: n.title,
@@ -248,6 +253,7 @@ export class SeedService implements OnModuleInit {
         const date = new Date(now);
         date.setDate(date.getDate() - e.daysAgo);
         return this.financeEntryRepository.create({
+          id: randomUUID(),
           userId,
           categoryId: financeCategory.id,
           amount: e.amount,

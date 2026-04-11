@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CategoryTypeEnum } from '@daylist/common';
@@ -22,6 +26,8 @@ export class CategoriesService {
   }
 
   async create(userId: string, dto: CreateCategoryReqDto): Promise<ICategory> {
+    const existing = await this.categoryRepo.findOneBy({ id: dto.id, userId });
+    if (existing) throw new ConflictException();
     const category = this.categoryRepo.create({ ...dto, userId });
     return this.categoryRepo.save(category);
   }

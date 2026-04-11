@@ -1,4 +1,8 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -155,11 +159,13 @@ describe('NotesService', () => {
       noteRepo.save.mockResolvedValue(note);
 
       const result = await service.create('user-id', {
+        id: 'note-id',
         categoryId: 'cat-id',
         title: 'Test note',
       });
 
       expect(noteRepo.create).toHaveBeenCalledWith({
+        id: 'note-id',
         categoryId: 'cat-id',
         title: 'Test note',
         userId: 'user-id',
@@ -176,6 +182,7 @@ describe('NotesService', () => {
       noteRepo.save.mockResolvedValue(note);
 
       const result = await service.create('user-id', {
+        id: 'note-id',
         categoryId: 'cat-id',
         title: 'Test note',
         taskId: 'task-id',
@@ -197,7 +204,11 @@ describe('NotesService', () => {
       categoryRepo.findOneBy.mockResolvedValue(null);
 
       await expect(
-        service.create('user-id', { categoryId: 'cat-id', title: 'Test' }),
+        service.create('user-id', {
+          id: 'note-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
       ).rejects.toThrow(BadRequestException);
     });
 
@@ -207,7 +218,11 @@ describe('NotesService', () => {
       );
 
       await expect(
-        service.create('user-id', { categoryId: 'cat-id', title: 'Test' }),
+        service.create('user-id', {
+          id: 'note-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
       ).rejects.toThrow(BadRequestException);
     });
 
@@ -217,6 +232,7 @@ describe('NotesService', () => {
 
       await expect(
         service.create('user-id', {
+          id: 'note-id',
           categoryId: 'cat-id',
           title: 'Test',
           taskId: 'task-id',
@@ -230,11 +246,24 @@ describe('NotesService', () => {
 
       await expect(
         service.create('user-id', {
+          id: 'note-id',
           categoryId: 'cat-id',
           title: 'Test',
           financeEntryId: 'entry-id',
         }),
       ).rejects.toThrow(BadRequestException);
+    });
+
+    it('throws ConflictException when id already exists', async () => {
+      noteRepo.findOneBy.mockResolvedValue(makeNote());
+
+      await expect(
+        service.create('user-id', {
+          id: 'note-id',
+          categoryId: 'cat-id',
+          title: 'Test',
+        }),
+      ).rejects.toThrow(ConflictException);
     });
   });
 
