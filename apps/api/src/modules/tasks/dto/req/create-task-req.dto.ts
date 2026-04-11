@@ -11,6 +11,9 @@ import {
 
 export class CreateTaskReqDto {
   @IsUUID()
+  id!: string;
+
+  @IsUUID()
   categoryId!: string;
 
   @IsOptional()

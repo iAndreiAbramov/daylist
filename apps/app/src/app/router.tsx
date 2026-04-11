@@ -1,3 +1,4 @@
+import { AccountPage } from '@/pages/account';
 import { FinancePage } from '@/pages/finance';
 import { NotesPage } from '@/pages/notes';
 import { TasksPage } from '@/pages/tasks';
@@ -13,6 +14,7 @@ export const router = createBrowserRouter([
       { path: AppRoute.Tasks(), element: <TasksPage /> },
       { path: AppRoute.Notes(), element: <NotesPage /> },
       { path: AppRoute.Finance(), element: <FinancePage /> },
+      { path: AppRoute.Account(), element: <AccountPage /> },
     ],
   },
 ]);

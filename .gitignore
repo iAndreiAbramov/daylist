@@ -35,3 +35,6 @@ storybook-static
 
 # Playwright
 .playwright-mcp
+
+# Review
+REVIEW.md

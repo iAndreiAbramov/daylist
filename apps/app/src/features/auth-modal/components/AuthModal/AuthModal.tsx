@@ -14,9 +14,14 @@ type AuthView = 'login' | 'register';
 interface AuthModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  footer?: React.ReactNode;
 }
 
-export const AuthModal: React.FC<AuthModalProps> = ({ open, onOpenChange }) => {
+export const AuthModal: React.FC<AuthModalProps> = ({
+  open,
+  onOpenChange,
+  footer,
+}) => {
   const [view, setView] = useState<AuthView>('login');
 
   const handleSuccess = () => {
@@ -54,6 +59,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onOpenChange }) => {
             onSwitchToLogin={() => setView('login')}
           />
         )}
+
+        {footer}
       </DialogContent>
     </Dialog>
   );

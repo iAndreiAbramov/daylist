@@ -6,7 +6,7 @@ export const buttonVariants = cva(
     'whitespace-nowrap rounded-md',
     'ring-offset-background',
     'text-sm font-medium',
-    'transition-colors',
+    'cursor-pointer transition-colors',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',

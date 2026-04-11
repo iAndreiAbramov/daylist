@@ -97,6 +97,8 @@ src/features/<feature-name>/
 ```
 src/entities/<entity-name>/
 ├── index.ts          # public API
+├── services/         # LocalService (IndexedDB CRUD), SyncService (push/pull с сервером)
+├── store/            # Zustand-стор для реактивного состояния сущности
 ├── components/
 ├── hooks/
 └── utils/

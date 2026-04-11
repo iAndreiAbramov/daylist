@@ -1,0 +1,1 @@
+export { DeviceTrustModal } from './DeviceTrustModal';

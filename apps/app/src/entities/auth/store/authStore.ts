@@ -4,6 +4,8 @@ import {
   getStoredTokens,
   setStoredTokens,
 } from '@/shared/api/apiClient';
+import { clearDb } from '@/shared/db/db';
+import { getDeviceTrust } from '@/shared/db/deviceTrust';
 import { ApiRoute } from '@/shared/routing/ApiRoute';
 import { create } from 'zustand';
 import type { ITokenPairResponse } from '@daylist/common';
@@ -29,6 +31,10 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     set({ authStatus: 'loggedOut' });
     clearStoredTokens();
+
+    if (getDeviceTrust() === 'shared') {
+      await clearDb();
+    }
 
     if (refreshToken) {
       await apiClient.post(ApiRoute.Logout(), { refreshToken }).catch(() => {});

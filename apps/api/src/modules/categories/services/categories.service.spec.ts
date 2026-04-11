@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -79,20 +79,35 @@ describe('CategoriesService', () => {
   describe('create', () => {
     it('creates and returns a category', async () => {
       const category = makeCategory();
+      categoryRepo.findOneBy.mockResolvedValue(null);
       categoryRepo.create.mockReturnValue(category);
       categoryRepo.save.mockResolvedValue(category);
 
       const result = await service.create('user-id', {
+        id: 'cat-id',
         name: 'Test',
         type: CategoryTypeEnum.Task,
       });
 
       expect(categoryRepo.create).toHaveBeenCalledWith({
+        id: 'cat-id',
         name: 'Test',
         type: CategoryTypeEnum.Task,
         userId: 'user-id',
       });
       expect(result).toEqual(category);
+    });
+
+    it('throws ConflictException when id already exists', async () => {
+      categoryRepo.findOneBy.mockResolvedValue(makeCategory());
+
+      await expect(
+        service.create('user-id', {
+          id: 'cat-id',
+          name: 'Test',
+          type: CategoryTypeEnum.Task,
+        }),
+      ).rejects.toThrow(ConflictException);
     });
   });
 

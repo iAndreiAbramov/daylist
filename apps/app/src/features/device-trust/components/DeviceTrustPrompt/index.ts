@@ -1,0 +1,1 @@
+export { DeviceTrustPrompt } from './DeviceTrustPrompt';

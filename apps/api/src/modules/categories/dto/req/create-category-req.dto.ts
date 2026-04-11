@@ -3,6 +3,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUUID,
   MaxLength,
   Min,
   MinLength,
@@ -10,6 +11,9 @@ import {
 import { CategoryTypeEnum } from '@daylist/common';
 
 export class CreateCategoryReqDto {
+  @IsUUID()
+  id!: string;
+
   @IsString()
   @MinLength(1)
   @MaxLength(255)

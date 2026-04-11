@@ -15,6 +15,9 @@ import { FinanceEntryTypeEnum } from '@daylist/common';
 
 export class CreateFinanceEntryReqDto {
   @IsUUID()
+  id!: string;
+
+  @IsUUID()
   categoryId!: string;
 
   @IsNumber()
