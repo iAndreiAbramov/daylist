@@ -1,5 +1,6 @@
 import type { ILocalNote } from '@/shared/db/localTypes';
 import { create } from 'zustand';
+import { NotesApiService } from '../services/NotesApiService';
 import type {
   CreateNoteInput,
   UpdateNoteInput,
@@ -34,20 +35,20 @@ export const useNotesStore = create<NotesState>((set) => ({
   setNotes: (notes) => set({ notes }),
 
   create: async (data) => {
-    const note = await NotesLocalService.create(data);
+    const note = await NotesApiService.create(data);
     set((state) => ({ notes: [...state.notes, note] }));
     return note;
   },
 
   update: async (id, data) => {
-    const updated = await NotesLocalService.update(id, data);
+    const updated = await NotesApiService.update(id, data);
     set((state) => ({
       notes: state.notes.map((n) => (n.id === id ? updated : n)),
     }));
   },
 
   remove: async (id) => {
-    await NotesLocalService.delete(id);
+    await NotesApiService.delete(id);
     set((state) => ({ notes: state.notes.filter((n) => n.id !== id) }));
   },
 }));

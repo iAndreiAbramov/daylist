@@ -1,4 +1,5 @@
-import { useSyncStore } from '@/features/sync';
+import { SyncService } from '@/features/sync';
+import { useSyncStore } from '@/shared/sync/useSyncStore';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import clsx from 'clsx';
 import { LoaderCircle } from 'lucide-react';
@@ -8,34 +9,49 @@ export const SyncIndicator: React.FC = () => {
   const isOnline = useSyncStore((s) => s.isOnline);
   const isSyncing = useSyncStore((s) => s.isSyncing);
   const lastSyncedAt = useSyncStore((s) => s.lastSyncedAt);
+  const hasError = useSyncStore((s) => s.hasError);
 
-  const isSynced = isOnline && lastSyncedAt !== null;
+  const isSynced = isOnline && lastSyncedAt !== null && !hasError;
 
   const label = isSyncing
     ? 'Синхронизация...'
+    : hasError
+      ? 'Повторить синхронизацию'
+      : isSynced
+        ? 'Синхронизировано'
+        : 'Офлайн — данные сохраняются локально';
+
+  const dotColor = hasError
+    ? 'bg-rose-500'
     : isSynced
-      ? 'Синхронизировано'
-      : 'Офлайн — данные сохраняются локально';
+      ? 'bg-emerald-400'
+      : 'bg-amber-400';
+
+  const handleClick = () => {
+    void SyncService.sync();
+  };
 
   return (
     <Tooltip.Provider delayDuration={300}>
       <Tooltip.Root>
         <Tooltip.Trigger asChild>
-          <div
-            className="fixed top-3 right-3 z-40 cursor-default"
+          <button
+            type="button"
+            onClick={handleClick}
             aria-label={label}
+            className={clsx(
+              'fixed top-3 right-3 z-40',
+              'flex items-center justify-center',
+              'size-6 rounded-full',
+              'cursor-pointer',
+            )}
           >
             {isSyncing ? (
               <LoaderCircle size={12} className="animate-spin text-amber-400" />
             ) : (
-              <div
-                className={clsx(
-                  'size-2.5 rounded-full',
-                  isSynced ? 'bg-emerald-400' : 'bg-amber-400',
-                )}
-              />
+              <div className={clsx('size-2.5 rounded-full', dotColor)} />
             )}
-          </div>
+          </button>
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Content

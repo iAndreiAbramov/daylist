@@ -2,9 +2,9 @@ import { CategorySyncService } from '@/entities/category';
 import { FinanceSyncService } from '@/entities/finance-entry';
 import { NotesSyncService } from '@/entities/note';
 import { TasksSyncService } from '@/entities/task';
-import { getStoredTokens } from '@/shared/api/apiClient';
+import { canSync } from '@/shared/sync/canSync';
+import { useSyncStore } from '@/shared/sync/useSyncStore';
 import { toast } from 'sonner';
-import { useSyncStore } from './store/useSyncStore';
 
 class SyncServiceClass {
   init(): () => void {
@@ -26,9 +26,7 @@ class SyncServiceClass {
   }
 
   async sync(): Promise<void> {
-    const { accessToken } = getStoredTokens();
-    if (!accessToken || !navigator.onLine || useSyncStore.getState().isSyncing)
-      return;
+    if (!canSync() || useSyncStore.getState().isSyncing) return;
 
     useSyncStore.getState().setSyncing(true);
 
@@ -44,6 +42,9 @@ class SyncServiceClass {
 
       if (errors.length > 0) {
         toast.error(`Ошибка синхронизации: ${errors.join(', ')}`);
+        useSyncStore.getState().setError(true);
+      } else {
+        useSyncStore.getState().setError(false);
       }
     } finally {
       useSyncStore.getState().setSyncing(false);

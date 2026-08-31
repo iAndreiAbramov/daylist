@@ -1,5 +1,6 @@
 import type { ILocalTask } from '@/shared/db/localTypes';
 import { create } from 'zustand';
+import { TasksApiService } from '../services/TasksApiService';
 import type {
   CreateTaskInput,
   UpdateTaskInput,
@@ -34,20 +35,20 @@ export const useTasksStore = create<TasksState>((set) => ({
   setTasks: (tasks) => set({ tasks }),
 
   create: async (data) => {
-    const task = await TasksLocalService.create(data);
+    const task = await TasksApiService.create(data);
     set((state) => ({ tasks: [...state.tasks, task] }));
     return task;
   },
 
   update: async (id, data) => {
-    const updated = await TasksLocalService.update(id, data);
+    const updated = await TasksApiService.update(id, data);
     set((state) => ({
       tasks: state.tasks.map((t) => (t.id === id ? updated : t)),
     }));
   },
 
   remove: async (id) => {
-    await TasksLocalService.delete(id);
+    await TasksApiService.delete(id);
     set((state) => ({ tasks: state.tasks.filter((t) => t.id !== id) }));
   },
 }));

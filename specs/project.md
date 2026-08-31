@@ -17,17 +17,22 @@ daylist - это offline-first приложение для управления 
 
 ### Приложение (`apps/app`, `app.daylist.com`)
 
-- Vite + React — чистый SPA
-- Tailwind CSS, TypeScript
-- shadcn/ui, Radix UI
-- Storybook
-- IndexedDB — для офлайн-режима
+- Vite + React — чистый SPA, доступен как PWA
+- Tailwind CSS v4, TypeScript strict
+- shadcn/ui, Radix UI, lucide-react
+- Storybook 10
+- IndexedDB (через `idb`) — для офлайн-хранения
+- Zustand — глобальный стейт (authStore, domain stores, syncStore, deviceTrustStore)
+- axios — HTTP-клиент с авто-обновлением токенов
+- react-hook-form + zod — валидация форм
+- Feature-Sliced Design — архитектура
 
 ### Бэкенд
 
-- Nest.js,
-- postgresql,
-- typeorm
+- NestJS 10 + Express
+- PostgreSQL, TypeORM (synchronize: false, миграции)
+- JWT: access token (15 мин) + opaque refresh token (30 дней, хранится в БД как SHA-256)
+- Rate limiting: 200 req/60s глобально, 5 req/60s на auth-эндпоинтах
 
 ### Инфраструктура
 
@@ -39,7 +44,6 @@ daylist - это offline-first приложение для управления 
 ## Аутентификация
 
 - email / пароль
-- OAuth через Google
 
 ## Доверие устройству
 
@@ -70,16 +74,19 @@ daylist - это offline-first приложение для управления 
 
 ## Требования к интерфейсу
 
-### Профиль
+### Аккаунт (`/account`)
 
-- отображается email
-- кнопка выхода из аккаунта
+- переключатель режима устройства (личное / общее) с модальным подтверждением
+- кнопка входа (для неавторизованных) / выхода из аккаунта (для авторизованных)
+- статус авторизации и синхронизации
 - больше ничего до явной необходимости
 
 ### Навигация
 
 - мобильные (до 768px): нижний таббар
 - десктоп (768px и выше): боковое меню (sidebar)
+- разделы: Задачи (`/tasks`), Заметки (`/notes`), Финансы (`/finance`), Аккаунт (`/account`)
+- вход и регистрация — модальные окна, доступные с любой страницы
 
 ### Общие
 

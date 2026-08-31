@@ -1,5 +1,6 @@
 import type { ILocalFinanceEntry } from '@/shared/db/localTypes';
 import { create } from 'zustand';
+import { FinanceApiService } from '../services/FinanceApiService';
 import type {
   CreateFinanceInput,
   UpdateFinanceInput,
@@ -34,20 +35,20 @@ export const useFinanceStore = create<FinanceState>((set) => ({
   setEntries: (entries) => set({ entries }),
 
   create: async (data) => {
-    const entry = await FinanceLocalService.create(data);
+    const entry = await FinanceApiService.create(data);
     set((state) => ({ entries: [...state.entries, entry] }));
     return entry;
   },
 
   update: async (id, data) => {
-    const updated = await FinanceLocalService.update(id, data);
+    const updated = await FinanceApiService.update(id, data);
     set((state) => ({
       entries: state.entries.map((e) => (e.id === id ? updated : e)),
     }));
   },
 
   remove: async (id) => {
-    await FinanceLocalService.delete(id);
+    await FinanceApiService.delete(id);
     set((state) => ({ entries: state.entries.filter((e) => e.id !== id) }));
   },
 }));

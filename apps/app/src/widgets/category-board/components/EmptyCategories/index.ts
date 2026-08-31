@@ -1,0 +1,1 @@
+export { EmptyCategories } from './EmptyCategories';

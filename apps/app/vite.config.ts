@@ -48,6 +48,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@daylist/common': path.resolve(__dirname, '../../packages/common/src'),
     },
   },
 });
