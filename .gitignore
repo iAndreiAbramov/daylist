@@ -30,6 +30,9 @@ yarn-error.log*
 .vscode
 .idea
 
+# Agents
+.zcode/**
+
 # Storybook
 storybook-static
 
@@ -38,3 +41,6 @@ storybook-static
 
 # Review
 REVIEW.md
+
+# Miscellaneous
+specs/todo.md

@@ -33,8 +33,6 @@ export const AccountPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-foreground mb-6 text-xl font-semibold">Аккаунт</h1>
-
       <section className="mb-6">
         <h2 className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
           Устройство

@@ -174,6 +174,90 @@ components/
   };
   ```
 - **Исключение**: компоненты, которым нужен `forwardRef` (например, UI-примитивы из shadcn/ui), используют `React.forwardRef` + `displayName`. Это допустимо, когда ref-проброс необходим для корректной работы.
+- **Один `return` на компонент**: в теле компонента ровно одна точка возврата JSX. Ранние guard-returns (`if (loading) return <Loader />`) не используются — проверки условий вкладываются в основной JSX через тернарники и `&&`:
+
+  ```tsx
+  // ❌ Неправильно
+  export const TaskList: React.FC<Props> = ({ tasks }) => {
+    if (tasks.length === 0) return <Empty />;
+
+    return (
+      <ul>
+        {tasks.map((t) => (
+          <li key={t.id}>{t.title}</li>
+        ))}
+      </ul>
+    );
+  };
+
+  // ✅ Правильно
+  export const TaskList: React.FC<Props> = ({ tasks }) => {
+    return (
+      <>
+        {tasks.length === 0 && <Empty />}
+        {tasks.length > 0 && (
+          <ul>
+            {tasks.map((t) => (
+              <li key={t.id}>{t.title}</li>
+            ))}
+          </ul>
+        )}
+      </>
+    );
+  };
+  ```
+
+### Декомпозиция компонентов
+
+- **Вынос подкомпонентов**: как только в большом компоненте можно выделить самостоятельные части UI, делающие код чище и читаемее, выносим их в `components/` рядом с компонентом. Каждый вынесенный подкомпонент живёт в своей директории с `index.ts` по правилам структуры компонента.
+
+  ```tsx
+  // ❌ Неправильно — вся разметка в одном компоненте
+  export const TaskList: React.FC = () => {
+    return (
+      <div>
+        <header>
+          <h1>Задачи</h1>
+          <button>Фильтр</button>
+        </header>
+        <ul>{/* длинный список */}</ul>
+        <footer>{/* пагинация */}</footer>
+      </div>
+    );
+  };
+
+  // ✅ Правильно — части UI вынесены в components/
+  export const TaskList: React.FC = () => {
+    return (
+      <div>
+        <TaskListHeader />
+        <TaskListBody />
+        <TaskListFooter />
+      </div>
+    );
+  };
+  ```
+
+- **Вынос логики в хук**: как только логику компонента можно выделить в пользовательский хук, чтобы сделать код чище и читаемее, выносим её в `hooks/` рядом с компонентом (или в `shared/hooks/`, если хук переиспользуемый). Хук инкапсулирует состояние и обработчики, оставляя компоненту только рендер.
+
+  ```tsx
+  // ❌ Неправильно — логика и рендер смешаны
+  export const TaskList: React.FC = () => {
+    const [tasks, setTasks] = useState<Task[]>([]);
+    const [filter, setFilter] = useState('all');
+    useEffect(() => {
+      fetchTasks(filter).then(setTasks);
+    }, [filter]);
+
+    return <ul>{/* ... */}</ul>;
+  };
+
+  // ✅ Правильно — логика в хуке
+  export const TaskList: React.FC = () => {
+    const { tasks, filter, setFilter } = useTaskList();
+    return <ul>{/* ... */}</ul>;
+  };
+  ```
 
 ### Правило перемещения
 

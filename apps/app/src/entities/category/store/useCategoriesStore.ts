@@ -1,10 +1,13 @@
+import {
+  CategoriesApiService,
+  CategoryLocalService,
+} from '@/entities/category';
 import type { ILocalCategory } from '@/shared/db/localTypes';
 import { create } from 'zustand';
 import type {
   CreateCategoryInput,
   UpdateCategoryInput,
 } from '../services/CategoryLocalService';
-import { CategoryLocalService } from '../services/CategoryLocalService';
 
 interface CategoriesState {
   categories: ILocalCategory[];
@@ -34,20 +37,20 @@ export const useCategoriesStore = create<CategoriesState>((set) => ({
   setCategories: (categories) => set({ categories }),
 
   create: async (data) => {
-    const category = await CategoryLocalService.create(data);
+    const category = await CategoriesApiService.create(data);
     set((state) => ({ categories: [...state.categories, category] }));
     return category;
   },
 
   update: async (id, data) => {
-    const updated = await CategoryLocalService.update(id, data);
+    const updated = await CategoriesApiService.update(id, data);
     set((state) => ({
       categories: state.categories.map((c) => (c.id === id ? updated : c)),
     }));
   },
 
   remove: async (id) => {
-    await CategoryLocalService.delete(id);
+    await CategoriesApiService.delete(id);
     set((state) => ({
       categories: state.categories.filter((c) => c.id !== id),
     }));
